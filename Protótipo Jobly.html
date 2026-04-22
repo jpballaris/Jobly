@@ -1,0 +1,592 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.site{background:#09090f;color:#e0e0ee;font-family:var(--font-sans)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 2.5rem;border-bottom:0.5px solid rgba(255,255,255,0.07);background:rgba(9,9,15,0.95);position:sticky;top:0;z-index:100}
+.logo{font-size:22px;font-weight:500;color:#e0e0ee;letter-spacing:-0.5px}.logo em{font-style:normal;color:#7f77dd}
+.nav-links{display:flex;gap:2rem;font-size:14px}.nav-links a{color:#666;text-decoration:none;cursor:pointer}.nav-links a:hover{color:#e0e0ee}
+.nav-cta{background:#7f77dd;color:#fff;border:none;padding:8px 22px;border-radius:8px;font-size:14px;cursor:pointer;font-weight:500}
+.hero{padding:5rem 2.5rem 4rem;max-width:860px;margin:0 auto;text-align:center}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(127,119,221,0.1);border:0.5px solid rgba(127,119,221,0.25);color:#afa9ec;font-size:12px;padding:5px 14px;border-radius:20px;margin-bottom:2rem}
+.dot{width:6px;height:6px;border-radius:50%;background:#5dcaa5;flex-shrink:0}
+.hero h1{font-size:50px;font-weight:500;line-height:1.15;color:#f0f0fa;margin-bottom:1.5rem;letter-spacing:-1px}
+.hero h1 em{font-style:normal;color:#7f77dd}
+.hero p{font-size:17px;color:#777;line-height:1.7;max-width:580px;margin:0 auto 2.5rem}
+.btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-p{background:#7f77dd;color:#fff;border:none;padding:13px 28px;border-radius:10px;font-size:15px;cursor:pointer;font-weight:500}
+.btn-p:hover{background:#534ab7}
+.btn-s{background:transparent;color:#afa9ec;border:0.5px solid rgba(127,119,221,0.35);padding:13px 28px;border-radius:10px;font-size:15px;cursor:pointer}
+.btn-s:hover{background:rgba(127,119,221,0.08)}
+.stats{display:flex;justify-content:center;gap:3rem;margin-top:4rem;padding-top:3rem;border-top:0.5px solid rgba(255,255,255,0.05);flex-wrap:wrap}
+.stat-n{font-size:28px;font-weight:500;color:#7f77dd;text-align:center}
+.stat-l{font-size:13px;color:#555;margin-top:4px;text-align:center}
+.divider{border:none;border-top:0.5px solid rgba(255,255,255,0.05)}
+.sec{padding:5rem 2.5rem;max-width:1100px;margin:0 auto}
+.sec-label{font-size:11px;color:#5dcaa5;text-transform:uppercase;letter-spacing:2px;margin-bottom:.75rem}
+.sec-title{font-size:34px;font-weight:500;color:#f0f0fa;margin-bottom:.75rem;letter-spacing:-.5px}
+.sec-sub{font-size:15px;color:#666;line-height:1.7;max-width:520px}
+.bg2{background:#0c0c14}
+
+/* FLUXO — COMO FUNCIONA */
+.flow{display:flex;align-items:flex-start;gap:0;margin-top:3rem;flex-wrap:wrap}
+.flow-step{flex:1;min-width:180px;position:relative;padding:0 1rem}
+.flow-step:first-child{padding-left:0}
+.flow-num{width:36px;height:36px;border-radius:50%;border:0.5px solid rgba(127,119,221,0.4);display:flex;align-items:center;justify-content:center;font-size:13px;color:#afa9ec;margin-bottom:1rem}
+.flow-step h4{font-size:14px;font-weight:500;color:#e0e0ee;margin-bottom:.4rem}
+.flow-step p{font-size:13px;color:#555;line-height:1.6}
+.flow-arrow{padding-top:10px;color:#3a3a55;font-size:20px;flex-shrink:0}
+
+/* AVALIAÇÃO DE PERFIL — INTERATIVA */
+.eval-wrap{background:#11111a;border:0.5px solid rgba(255,255,255,0.07);border-radius:16px;padding:2rem;margin-top:3rem;max-width:720px}
+.eval-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+.eval-title{font-size:16px;font-weight:500;color:#e0e0ee}
+.eval-prog-wrap{width:160px;height:4px;background:rgba(255,255,255,0.07);border-radius:4px;overflow:hidden}
+.eval-prog{height:100%;background:#7f77dd;border-radius:4px;transition:width .4s}
+.eval-q{font-size:15px;color:#c0c0d8;margin-bottom:1.5rem;line-height:1.6}
+.eval-opts{display:flex;flex-direction:column;gap:.6rem}
+.eval-opt{padding:11px 16px;border-radius:10px;border:0.5px solid rgba(255,255,255,0.1);background:transparent;color:#aaa;cursor:pointer;text-align:left;font-size:14px;font-family:var(--font-sans)}
+.eval-opt:hover{border-color:rgba(127,119,221,0.4);color:#e0e0ee;background:rgba(127,119,221,0.06)}
+.eval-opt.selected{border-color:#7f77dd;color:#afa9ec;background:rgba(127,119,221,0.1)}
+.eval-nav{display:flex;justify-content:flex-end;margin-top:1.5rem}
+.eval-next{background:#7f77dd;color:#fff;border:none;padding:9px 22px;border-radius:8px;font-size:14px;cursor:pointer;font-weight:500}
+.eval-next:disabled{opacity:.3;cursor:default}
+
+/* RESULTADO DE AVALIAÇÃO */
+.result-card{background:#11111a;border:0.5px solid rgba(127,119,221,0.3);border-radius:16px;padding:2rem;margin-top:3rem;max-width:720px}
+.result-match{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:0.5px solid rgba(255,255,255,0.06)}
+.match-avatar{width:52px;height:52px;border-radius:12px;background:rgba(127,119,221,0.15);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.match-title{font-size:16px;font-weight:500;color:#f0f0fa}
+.match-sub{font-size:13px;color:#666;margin-top:3px}
+.match-pct{margin-left:auto;text-align:right}
+.match-num{font-size:24px;font-weight:500;color:#5dcaa5}
+.match-label{font-size:11px;color:#444}
+.skills-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.5rem}
+.skill-tag{font-size:12px;padding:4px 12px;border-radius:20px;background:rgba(127,119,221,0.1);color:#afa9ec;border:0.5px solid rgba(127,119,221,0.2)}
+.skill-tag.teal{background:rgba(29,158,117,0.1);color:#5dcaa5;border-color:rgba(29,158,117,0.2)}
+.start-interview{width:100%;padding:12px;border-radius:10px;background:#7f77dd;color:#fff;border:none;font-size:15px;cursor:pointer;font-weight:500}
+.start-interview:hover{background:#534ab7}
+
+/* ENTREVISTA SIMULADA */
+.interview-wrap{background:#11111a;border:0.5px solid rgba(255,255,255,0.07);border-radius:16px;overflow:hidden;margin-top:3rem;max-width:720px}
+.interview-topbar{display:flex;align-items:center;gap:10px;padding:1rem 1.25rem;border-bottom:0.5px solid rgba(255,255,255,0.07);background:#0e0e18}
+.ai-avatar{width:34px;height:34px;border-radius:50%;background:rgba(127,119,221,0.2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:#afa9ec;flex-shrink:0}
+.ai-name{font-size:14px;font-weight:500;color:#e0e0ee}
+.ai-status{font-size:12px;color:#5dcaa5}
+.live-badge{display:flex;align-items:center;gap:5px;margin-left:auto;background:rgba(29,158,117,0.12);color:#5dcaa5;border:0.5px solid rgba(29,158,117,0.2);font-size:11px;padding:3px 10px;border-radius:20px}
+.live-dot{width:5px;height:5px;border-radius:50%;background:#5dcaa5}
+.chat-area{padding:1.25rem;display:flex;flex-direction:column;gap:1rem;min-height:300px}
+.msg{display:flex;gap:10px;align-items:flex-start}
+.msg.user{flex-direction:row-reverse}
+.msg-bubble{max-width:80%;padding:10px 14px;border-radius:12px;font-size:14px;line-height:1.6}
+.msg.ai .msg-bubble{background:#1a1a28;color:#c0c0d8;border:0.5px solid rgba(255,255,255,0.07)}
+.msg.user .msg-bubble{background:#7f77dd;color:#fff}
+.msg-av{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500}
+.msg.ai .msg-av{background:rgba(127,119,221,0.2);color:#afa9ec}
+.msg.user .msg-av{background:rgba(255,255,255,0.1);color:#e0e0ee}
+.typing{display:flex;gap:4px;align-items:center;padding:10px 14px;background:#1a1a28;border-radius:12px;border:0.5px solid rgba(255,255,255,0.07)}
+.typing span{width:6px;height:6px;border-radius:50%;background:#7f77dd;animation:blink 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+.chat-input-area{padding:1rem 1.25rem;border-top:0.5px solid rgba(255,255,255,0.07);display:flex;gap:.75rem;align-items:center;background:#0e0e18}
+.chat-input{flex:1;background:#1a1a28;border:0.5px solid rgba(255,255,255,0.1);color:#e0e0ee;border-radius:8px;padding:9px 14px;font-size:14px;font-family:var(--font-sans)}
+.chat-input:focus{outline:none;border-color:rgba(127,119,221,0.4)}
+.chat-send{background:#7f77dd;color:#fff;border:none;padding:9px 18px;border-radius:8px;font-size:14px;cursor:pointer;font-weight:500}
+.chat-send:hover{background:#534ab7}
+
+/* FEEDBACK PÓS-ENTREVISTA */
+.feedback-card{background:#11111a;border:0.5px solid rgba(255,255,255,0.07);border-radius:16px;padding:2rem;margin-top:1.5rem;max-width:720px}
+.fb-header{font-size:15px;font-weight:500;color:#e0e0ee;margin-bottom:1.25rem}
+.fb-row{display:flex;align-items:center;gap:12px;margin-bottom:.75rem}
+.fb-label{font-size:13px;color:#666;width:140px;flex-shrink:0}
+.fb-bar-wrap{flex:1;height:6px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden}
+.fb-bar{height:100%;border-radius:4px}
+.fb-score{font-size:13px;font-weight:500;min-width:30px;text-align:right}
+
+/* TRILHAS */
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-top:3rem}
+.track-card{background:#11111a;border:0.5px solid rgba(255,255,255,0.07);border-radius:14px;padding:1.5rem;cursor:pointer}
+.track-card:hover{border-color:rgba(127,119,221,0.35)}
+.t-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:18px}
+.track-card h3{font-size:15px;font-weight:500;color:#e0e0ee;margin-bottom:.4rem}
+.track-card p{font-size:13px;color:#555;line-height:1.6;margin-bottom:1rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;padding:3px 10px;border-radius:20px;background:rgba(127,119,221,0.1);color:#afa9ec;border:0.5px solid rgba(127,119,221,0.18)}
+.tag.g{background:rgba(29,158,117,0.1);color:#5dcaa5;border-color:rgba(29,158,117,0.18)}
+.t-footer{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;padding-top:.75rem;border-top:0.5px solid rgba(255,255,255,0.05);font-size:12px;color:#444}
+
+/* DEPOIMENTOS */
+.testis{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;margin-top:3rem}
+.testi{background:#11111a;border:0.5px solid rgba(255,255,255,0.06);border-radius:14px;padding:1.5rem}
+.stars{color:#ef9f27;font-size:12px;letter-spacing:2px;margin-bottom:.75rem}
+.testi p{font-size:14px;color:#888;line-height:1.7;margin-bottom:1rem;font-style:italic}
+.t-author{display:flex;align-items:center;gap:10px}
+.av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500}
+.t-name{font-size:14px;font-weight:500;color:#e0e0ee}
+.t-role{font-size:12px;color:#444}
+.t-badge{font-size:11px;background:rgba(29,158,117,0.12);color:#5dcaa5;border:0.5px solid rgba(29,158,117,0.22);padding:2px 8px;border-radius:20px;margin-top:3px;display:inline-block}
+
+/* PLANOS */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.25rem;margin-top:3rem}
+.plan{background:#11111a;border:0.5px solid rgba(255,255,255,0.07);border-radius:14px;padding:1.75rem;position:relative}
+.plan.feat{border-color:rgba(127,119,221,0.45);background:#13122a}
+.feat-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#7f77dd;color:#fff;font-size:11px;padding:3px 12px;border-radius:20px;white-space:nowrap}
+.p-name{font-size:11px;color:#555;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.6rem}
+.p-price{font-size:34px;font-weight:500;color:#f0f0fa;margin-bottom:.25rem}
+.p-price span{font-size:15px;color:#555;font-weight:400}
+.p-desc{font-size:13px;color:#444;margin-bottom:1.25rem;line-height:1.5}
+.p-features{list-style:none;margin-bottom:1.5rem}
+.p-features li{font-size:13px;color:#777;padding:5px 0;border-bottom:0.5px solid rgba(255,255,255,0.04);display:flex;align-items:center;gap:8px}
+.p-features li:last-child{border-bottom:none}
+.ck{color:#5dcaa5;font-size:13px;flex-shrink:0}
+.p-btn{width:100%;padding:10px;border-radius:10px;font-size:14px;cursor:pointer;font-weight:500;border:0.5px solid rgba(255,255,255,0.1);background:transparent;color:#888;font-family:var(--font-sans)}
+.p-btn.feat{background:#7f77dd;color:#fff;border:none}
+.p-btn:hover{opacity:.85}
+
+/* CTA */
+.cta{padding:5rem 2.5rem;text-align:center;background:#09090f}
+.cta h2{font-size:38px;font-weight:500;color:#f0f0fa;margin-bottom:1rem;letter-spacing:-.5px}
+.cta p{font-size:16px;color:#555;margin-bottom:2.5rem}
+.footer{padding:2rem 2.5rem;border-top:0.5px solid rgba(255,255,255,0.05);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;background:#09090f}
+.f-logo{font-size:18px;font-weight:500;color:#e0e0ee}.f-logo em{font-style:normal;color:#7f77dd}
+.f-copy{font-size:13px;color:#333}
+</style>
+
+<div class="site">
+
+<nav class="nav">
+  <div class="logo">Job<em>.ly</em></div>
+  <div class="nav-links">
+    <a>Como funciona</a>
+    <a>Trilhas</a>
+    <a>Entrevista IA</a>
+    <a>Planos</a>
+  </div>
+  <button class="nav-cta">Começar grátis</button>
+</nav>
+
+<section class="hero">
+  <div class="badge"><span class="dot"></span> Avaliação de perfil · Entrevista com IA · Recolocação</div>
+  <h1>Sua próxima carreira começa com uma <em>conversa.</em></h1>
+  <p>A Job.ly avalia seu perfil, mapeia suas habilidades e te coloca frente a frente com uma entrevista de emprego real — antes mesmo de falar com um recrutador humano.</p>
+  <div class="btns">
+    <button class="btn-p" id="heroBtn">Fazer minha avaliação →</button>
+    <button class="btn-s">Ver como funciona</button>
+  </div>
+  <div class="stats">
+    <div><div class="stat-n">12.400+</div><div class="stat-l">profissionais recolocados</div></div>
+    <div><div class="stat-n">94%</div><div class="stat-l">taxa de recolocação</div></div>
+    <div><div class="stat-n">340+</div><div class="stat-l">empresas parceiras</div></div>
+    <div><div class="stat-n">6 sem.</div><div class="stat-l">tempo médio de trilha</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<div class="bg2">
+<section class="sec">
+  <div class="sec-label">Como funciona</div>
+  <div class="sec-title">Do diagnóstico ao emprego</div>
+  <div class="flow">
+    <div class="flow-step">
+      <div class="flow-num">1</div>
+      <h4>Avaliação de perfil</h4>
+      <p>A IA entende seu histórico, habilidades e interesses com 8 perguntas.</p>
+    </div>
+    <div class="flow-arrow">›</div>
+    <div class="flow-step">
+      <div class="flow-num">2</div>
+      <h4>Match de carreira</h4>
+      <p>Você recebe as trilhas e áreas mais compatíveis com seu perfil.</p>
+    </div>
+    <div class="flow-arrow">›</div>
+    <div class="flow-step">
+      <div class="flow-num">3</div>
+      <h4>Entrevista simulada</h4>
+      <p>A IA conduz uma entrevista real da área escolhida com feedback detalhado.</p>
+    </div>
+    <div class="flow-arrow">›</div>
+    <div class="flow-step">
+      <div class="flow-num">4</div>
+      <h4>Trilha + Certificação</h4>
+      <p>Você entra na trilha e conquista certificados reconhecidos pelo mercado.</p>
+    </div>
+    <div class="flow-arrow">›</div>
+    <div class="flow-step">
+      <div class="flow-num">5</div>
+      <h4>Vitrine para RH</h4>
+      <p>Seu perfil vai para gestores de empresas parceiras automaticamente.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<hr class="divider">
+
+<section class="sec" id="avalSection">
+  <div class="sec-label">Avaliação de perfil</div>
+  <div class="sec-title">Descubra para onde ir</div>
+  <div class="sec-sub">Responda 8 perguntas rápidas. A IA mapeia seus interesses, habilidades e o mercado para indicar sua trilha ideal.</div>
+
+  <div class="eval-wrap" id="evalWrap">
+    <div class="eval-header">
+      <div class="eval-title" id="evalStepLabel">Pergunta 1 de 8</div>
+      <div class="eval-prog-wrap"><div class="eval-prog" id="evalProg" style="width:12%"></div></div>
+    </div>
+    <div class="eval-q" id="evalQ">Qual era a sua área de atuação antes?</div>
+    <div class="eval-opts" id="evalOpts"></div>
+    <div class="eval-nav"><button class="eval-next" id="evalNext" disabled>Próxima →</button></div>
+  </div>
+
+  <div id="resultWrap" style="display:none">
+    <div class="result-card">
+      <div class="result-match">
+        <div class="match-avatar" id="matchIcon">📊</div>
+        <div>
+          <div class="match-title" id="matchTitle">Análise de Dados & Automação</div>
+          <div class="match-sub" id="matchSub">Alta demanda · Transição em 6–8 semanas</div>
+        </div>
+        <div class="match-pct">
+          <div class="match-num">91%</div>
+          <div class="match-label">compatibilidade</div>
+        </div>
+      </div>
+      <div style="font-size:13px;color:#555;margin-bottom:.75rem;">Habilidades identificadas no seu perfil:</div>
+      <div class="skills-row" id="skillsTags"></div>
+      <div style="font-size:13px;color:#666;margin-bottom:1.25rem;line-height:1.6;" id="matchDesc"></div>
+      <button class="start-interview" id="startInterviewBtn">Iniciar entrevista simulada para esta área →</button>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<div class="bg2">
+<section class="sec" id="interviewSection">
+  <div class="sec-label">Entrevista simulada com IA</div>
+  <div class="sec-title">Pratique antes de jogar de verdade</div>
+  <div class="sec-sub">Após a avaliação, a IA conduz uma entrevista real da sua área. Você responde, ela avalia e entrega feedback detalhado sobre comunicação, clareza e aderência ao cargo.</div>
+
+  <div class="interview-wrap" id="interviewBox">
+    <div class="interview-topbar">
+      <div class="ai-avatar">AI</div>
+      <div>
+        <div class="ai-name">Sofia — Recrutadora IA</div>
+        <div class="ai-status" id="aiStatus">aguardando avaliação de perfil...</div>
+      </div>
+      <div class="live-badge" id="liveBadge" style="opacity:.3"><span class="live-dot"></span> ao vivo</div>
+    </div>
+    <div class="chat-area" id="chatArea">
+      <div class="msg ai">
+        <div class="msg-av">AI</div>
+        <div class="msg-bubble">Olá! Sou a Sofia, recrutadora IA da Job.ly. Assim que você concluir sua avaliação de perfil acima, vou conduzir uma entrevista personalizada para a sua área. Pode começar quando quiser!</div>
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input class="chat-input" id="chatInput" placeholder="Complete a avaliação de perfil primeiro..." disabled>
+      <button class="chat-send" id="chatSend" disabled>Enviar</button>
+    </div>
+  </div>
+
+  <div id="feedbackSection" style="display:none">
+    <div class="feedback-card">
+      <div class="fb-header">Feedback da entrevista</div>
+      <div class="fb-row"><span class="fb-label">Comunicação</span><div class="fb-bar-wrap"><div class="fb-bar" style="width:82%;background:#7f77dd"></div></div><span class="fb-score" style="color:#7f77dd">82</span></div>
+      <div class="fb-row"><span class="fb-label">Clareza de raciocínio</span><div class="fb-bar-wrap"><div class="fb-bar" style="width:75%;background:#5dcaa5"></div></div><span class="fb-score" style="color:#5dcaa5">75</span></div>
+      <div class="fb-row"><span class="fb-label">Aderência ao cargo</span><div class="fb-bar-wrap"><div class="fb-bar" style="width:88%;background:#7f77dd"></div></div><span class="fb-score" style="color:#7f77dd">88</span></div>
+      <div class="fb-row"><span class="fb-label">Segurança e postura</span><div class="fb-bar-wrap"><div class="fb-bar" style="width:70%;background:#ef9f27"></div></div><span class="fb-score" style="color:#ef9f27">70</span></div>
+      <div style="margin-top:1.25rem;padding-top:1rem;border-top:0.5px solid rgba(255,255,255,0.05);">
+        <div style="font-size:13px;color:#5dcaa5;margin-bottom:.4rem">Ponto forte detectado</div>
+        <div style="font-size:13px;color:#888;line-height:1.6">Você demonstrou boa capacidade de contextualizar experiências anteriores para a nova função. Continue usando exemplos concretos nas respostas.</div>
+      </div>
+      <div style="margin-top:1rem">
+        <div style="font-size:13px;color:#ef9f27;margin-bottom:.4rem">Ponto de melhoria</div>
+        <div style="font-size:13px;color:#888;line-height:1.6">Trabalhe a objetividade: algumas respostas foram longas demais. Tente o modelo STAR (Situação, Tarefa, Ação, Resultado) para ser mais direto.</div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<hr class="divider">
+
+<section class="sec">
+  <div class="sec-label">Trilhas de aprendizado</div>
+  <div class="sec-title">Escolhida pela IA, trilhada por você</div>
+  <div class="tracks">
+    <div class="track-card">
+      <div class="t-icon" style="background:rgba(127,119,221,0.14)">🤖</div>
+      <h3>Prompt Engineering & IA Aplicada</h3>
+      <p>Trabalhe com ferramentas de IA para aumentar produtividade em qualquer área.</p>
+      <div class="tags"><span class="tag">Iniciante</span><span class="tag">Mais popular</span></div>
+      <div class="t-footer"><span>6 semanas · 42 módulos</span><span style="color:#7f77dd">→</span></div>
+    </div>
+    <div class="track-card">
+      <div class="t-icon" style="background:rgba(29,158,117,0.14)">📊</div>
+      <h3>Análise de Dados & Automação</h3>
+      <p>Excel, Python básico e dashboards para cargos operacionais e administrativos.</p>
+      <div class="tags"><span class="tag g">Alta demanda</span><span class="tag">Intermediário</span></div>
+      <div class="t-footer"><span>8 semanas · 58 módulos</span><span style="color:#7f77dd">→</span></div>
+    </div>
+    <div class="track-card">
+      <div class="t-icon" style="background:rgba(239,159,39,0.14)">🚀</div>
+      <h3>Empreendedorismo Digital</h3>
+      <p>Crie seu negócio online aproveitando ferramentas digitais e a economia criativa.</p>
+      <div class="tags"><span class="tag">Independente</span></div>
+      <div class="t-footer"><span>10 semanas · 64 módulos</span><span style="color:#7f77dd">→</span></div>
+    </div>
+    <div class="track-card">
+      <div class="t-icon" style="background:rgba(212,83,126,0.14)">💬</div>
+      <h3>Sucesso do Cliente (CS)</h3>
+      <p>Evolua do atendimento tradicional para gestão de experiência e customer success.</p>
+      <div class="tags"><span class="tag g">Rápida transição</span><span class="tag">Iniciante</span></div>
+      <div class="t-footer"><span>5 semanas · 38 módulos</span><span style="color:#7f77dd">→</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<div class="bg2">
+<section class="sec">
+  <div class="sec-label">Histórias reais</div>
+  <div class="sec-title">Quem já passou pela entrevista</div>
+  <div class="testis">
+    <div class="testi">
+      <div class="stars">★★★★★</div>
+      <p>"A entrevista da IA foi mais difícil que a real. Quando fui para a entrevista com o RH, me senti muito mais preparado. Consegui a vaga na primeira tentativa."</p>
+      <div class="t-author"><div class="av" style="background:rgba(127,119,221,0.2);color:#afa9ec">MF</div><div><div class="t-name">Marcos Ferreira</div><div class="t-role">Ex-operador de caixa</div><span class="t-badge">Contratado em 47 dias</span></div></div>
+    </div>
+    <div class="testi">
+      <div class="stars">★★★★★</div>
+      <p>"Nunca imaginei que ia me dar bem em análise de dados. A avaliação da Job.ly identificou isso antes de mim. Hoje trabalho remoto e ganho 40% mais."</p>
+      <div class="t-author"><div class="av" style="background:rgba(29,158,117,0.2);color:#5dcaa5">AC</div><div><div class="t-name">Ana Carolina</div><div class="t-role">Ex-telefonista</div><span class="t-badge">+40% de salário</span></div></div>
+    </div>
+    <div class="testi">
+      <div class="stars">★★★★★</div>
+      <p>"Fiz a entrevista simulada três vezes antes de me sentir pronto. O feedback sobre 'clareza de raciocínio' mudou completamente como eu me comunico."</p>
+      <div class="t-author"><div class="av" style="background:rgba(239,159,39,0.2);color:#ef9f27">RS</div><div><div class="t-name">Roberto Santos</div><div class="t-role">Ex-motorista de entregas</div><span class="t-badge">Empreendedor digital</span></div></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<hr class="divider">
+
+<section class="sec">
+  <div class="sec-label">Planos</div>
+  <div class="sec-title">Invista na sua próxima fase</div>
+  <div class="plans">
+    <div class="plan">
+      <div class="p-name">Básico</div>
+      <div class="p-price">Grátis <span>/ sempre</span></div>
+      <div class="p-desc">Para conhecer a plataforma</div>
+      <ul class="p-features">
+        <li><span class="ck">✓</span> Avaliação de perfil com IA</li>
+        <li><span class="ck">✓</span> 1 entrevista simulada</li>
+        <li><span class="ck">✓</span> Acesso a 1 trilha</li>
+        <li><span class="ck">✓</span> Certificado básico</li>
+      </ul>
+      <button class="p-btn">Começar grátis</button>
+    </div>
+    <div class="plan feat">
+      <div class="feat-badge">Mais popular</div>
+      <div class="p-name">Profissional</div>
+      <div class="p-price">R$ 89 <span>/ mês</span></div>
+      <div class="p-desc">Para quem quer se realocar com velocidade</div>
+      <ul class="p-features">
+        <li><span class="ck">✓</span> Entrevistas ilimitadas</li>
+        <li><span class="ck">✓</span> Feedback detalhado por entrevista</li>
+        <li><span class="ck">✓</span> Trilhas ilimitadas</li>
+        <li><span class="ck">✓</span> Certificados verificáveis</li>
+        <li><span class="ck">✓</span> Vitrine para recrutadores</li>
+        <li><span class="ck">✓</span> Matching de vagas por IA</li>
+      </ul>
+      <button class="p-btn feat">Assinar agora</button>
+    </div>
+    <div class="plan">
+      <div class="p-name">Empreendedor</div>
+      <div class="p-price">R$ 149 <span>/ mês</span></div>
+      <div class="p-desc">Para quem quer abrir seu próprio negócio</div>
+      <ul class="p-features">
+        <li><span class="ck">✓</span> Tudo do plano profissional</li>
+        <li><span class="ck">✓</span> Trilhas de negócios digitais</li>
+        <li><span class="ck">✓</span> Consultoria de negócio com IA</li>
+        <li><span class="ck">✓</span> Rede de investidores</li>
+        <li><span class="ck">✓</span> Mentores humanos mensais</li>
+      </ul>
+      <button class="p-btn">Assinar agora</button>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Sua próxima entrevista começa aqui.</h2>
+  <p>Avaliação gratuita · Sem cartão de crédito · Resultado em 5 minutos</p>
+  <button class="btn-p" style="font-size:16px;padding:15px 36px" onclick="document.getElementById('avalSection').scrollIntoView({behavior:'smooth'})">Fazer minha avaliação gratuita →</button>
+</section>
+
+<footer class="footer">
+  <div class="f-logo">Job<em>.ly</em></div>
+  <div class="f-copy">© 2025 Job.ly · Todos os direitos reservados</div>
+</footer>
+
+</div>
+
+<script>
+const questions = [
+  {q:"Qual era a sua área de atuação antes?", opts:["Operações / logística","Atendimento ao cliente","Administrativo / financeiro","Varejo / vendas","Produção / indústria","Outro"]},
+  {q:"Há quanto tempo você está fora do mercado ou em transição?", opts:["Menos de 3 meses","3 a 6 meses","6 meses a 1 ano","Mais de 1 ano"]},
+  {q:"Qual é o seu nível de familiaridade com tecnologia?", opts:["Básico — uso só o essencial","Intermediário — uso planilhas e ferramentas","Avançado — tenho facilidade com sistemas"]},
+  {q:"O que mais te motiva no trabalho?", opts:["Resolver problemas analíticos","Ajudar e atender pessoas","Criar e empreender","Organizar e otimizar processos"]},
+  {q:"Qual formato de trabalho você prefere?", opts:["Remoto (home office)","Presencial","Híbrido","Tanto faz"]},
+  {q:"Você tem disponibilidade para estudar por semana?", opts:["Até 3 horas","De 3 a 7 horas","Mais de 7 horas"]},
+  {q:"Qual é sua maior prioridade agora?", opts:["Conseguir emprego rápido (próx. 60 dias)","Mudar de área com calma","Abrir meu próprio negócio","Aumentar minha renda atual"]},
+  {q:"Como você aprende melhor?", opts:["Vídeo-aulas curtas","Projetos práticos","Leitura e exercícios","Mentoria individual"]}
+];
+
+const results = {
+  "Operações / logística": {icon:"📦",title:"Gestão de Operações & Logística Digital",sub:"Alta demanda · Transição em 4–6 semanas",skills:["Excel avançado","ERP básico","Gestão de processos","Power BI"],desc:"Sua experiência em operações é muito valorizada em um mercado que busca profissionais que entendam tanto o processo físico quanto as ferramentas digitais. Você tem vantagem competitiva real aqui.",pct:93},
+  "Atendimento ao cliente": {icon:"💬",title:"Sucesso do Cliente (CS) & CX",sub:"Alta demanda · Transição em 4–5 semanas",skills:["Comunicação","CRM","Empatia","Resolução de conflitos"],desc:"Sua experiência com pessoas é um ativo raro. O mercado de CS cresce 35% ao ano e busca exatamente profissionais com seu histórico.",pct:89},
+  "Administrativo / financeiro": {icon:"📊",title:"Análise de Dados & Automação",sub:"Alta demanda · Transição em 6–8 semanas",skills:["Excel","Lógica analítica","Organização","Atenção a detalhes"],desc:"Sua base administrativa é o ponto de partida ideal para análise de dados. Quem já organiza informações aprende Power BI e Python muito mais rápido.",pct:91},
+  "Varejo / vendas": {icon:"🚀",title:"Vendas Digitais & Marketing",sub:"Alta demanda · Transição em 3–5 semanas",skills:["Persuasão","CRM","Mídias sociais","Negociação"],desc:"Vendedores são os profissionais mais rápidos de recolocar no digital. Seu instinto comercial vale muito no e-commerce e no SaaS.",pct:95},
+  "Produção / indústria": {icon:"🔧",title:"Manutenção de Tecnologia & Automação Industrial",sub:"Em expansão · Transição em 8–10 semanas",skills:["Raciocínio técnico","Atenção a processos","Manutenção","Lógica"],desc:"A automação industrial precisa de pessoas que entendam o chão de fábrica e saibam operar os novos sistemas. Você já tem metade desse caminho.",pct:86},
+  "Outro": {icon:"🤖",title:"Prompt Engineering & IA Aplicada",sub:"Tendência · Transição em 5–6 semanas",skills:["Adaptabilidade","Criatividade","Lógica","Comunicação"],desc:"Com um perfil versátil, você se encaixa muito bem na nova economia de IA — uma área que aceita pessoas de qualquer background.",pct:87}
+};
+
+let step = 0, answers = [], selectedIdx = null;
+
+function renderStep(){
+  const data = questions[step];
+  document.getElementById('evalStepLabel').textContent = `Pergunta ${step+1} de ${questions.length}`;
+  document.getElementById('evalProg').style.width = Math.round(((step+1)/questions.length)*100)+'%';
+  document.getElementById('evalQ').textContent = data.q;
+  const container = document.getElementById('evalOpts');
+  container.innerHTML = '';
+  selectedIdx = null;
+  document.getElementById('evalNext').disabled = true;
+  data.opts.forEach((opt,i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'eval-opt';
+    btn.textContent = opt;
+    btn.onclick = ()=>{
+      document.querySelectorAll('.eval-opt').forEach(b=>b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedIdx = i;
+      document.getElementById('evalNext').disabled = false;
+    };
+    container.appendChild(btn);
+  });
+}
+
+document.getElementById('evalNext').addEventListener('click',()=>{
+  if(selectedIdx===null) return;
+  answers.push({q:step, a:selectedIdx});
+  step++;
+  if(step < questions.length){
+    renderStep();
+  } else {
+    showResult();
+  }
+});
+
+function showResult(){
+  document.getElementById('evalWrap').style.display = 'none';
+  document.getElementById('resultWrap').style.display = 'block';
+  const firstAnswer = questions[0].opts[answers[0].a];
+  const r = results[firstAnswer] || results['Outro'];
+  document.getElementById('matchIcon').textContent = r.icon;
+  document.getElementById('matchTitle').textContent = r.title;
+  document.getElementById('matchSub').textContent = r.sub;
+  document.getElementById('matchDesc').textContent = r.desc;
+  const skillsContainer = document.getElementById('skillsTags');
+  skillsContainer.innerHTML = '';
+  r.skills.forEach((s,i)=>{
+    const sp = document.createElement('span');
+    sp.className = 'skill-tag'+(i%2===0?' teal':'');
+    sp.textContent = s;
+    skillsContainer.appendChild(sp);
+  });
+  document.querySelector('.match-num').textContent = r.pct+'%';
+  document.getElementById('startInterviewBtn').onclick = ()=> startInterview(r);
+}
+
+function startInterview(r){
+  document.getElementById('aiStatus').textContent = 'entrevistando · '+r.title;
+  document.getElementById('liveBadge').style.opacity = '1';
+  const input = document.getElementById('chatInput');
+  const sendBtn = document.getElementById('chatSend');
+  input.disabled = false;
+  input.placeholder = 'Digite sua resposta...';
+  sendBtn.disabled = false;
+
+  const interviewBox = document.getElementById('interviewBox');
+  interviewBox.scrollIntoView({behavior:'smooth', block:'center'});
+
+  const chatArea = document.getElementById('chatArea');
+  chatArea.innerHTML = '';
+  const msgs = [
+    {role:'ai', text:`Olá! Vou conduzir sua entrevista para a área de ${r.title}. Pode ficar à vontade — isso é uma simulação para você se preparar. Vamos começar com uma pergunta clássica: me conte um pouco sobre você e por que está buscando uma nova área de atuação.`}
+  ];
+  msgs.forEach(m=> appendMsg(m.role, m.text));
+
+  let msgCount = 0;
+  const followUps = [
+    `Interessante! Agora me conte sobre um desafio profissional que você enfrentou e como você o resolveu.`,
+    `Ótimo. E quando você pensa em trabalhar com ${r.title.split('&')[0].trim()}, qual aspecto te atrai mais e por quê?`,
+    `Muito bom! Última pergunta: onde você se vê daqui a 2 anos nessa nova área?`
+  ];
+
+  sendBtn.onclick = ()=>{
+    const val = input.value.trim();
+    if(!val) return;
+    appendMsg('user', val);
+    input.value = '';
+    sendBtn.disabled = true;
+    input.disabled = true;
+
+    const typing = document.createElement('div');
+    typing.className = 'msg ai';
+    typing.id = 'typingIndicator';
+    typing.innerHTML = '<div class="msg-av">AI</div><div class="typing"><span></span><span></span><span></span></div>';
+    chatArea.appendChild(typing);
+    chatArea.scrollTop = chatArea.scrollHeight;
+
+    setTimeout(()=>{
+      const t = document.getElementById('typingIndicator');
+      if(t) t.remove();
+      if(msgCount < followUps.length){
+        appendMsg('ai', followUps[msgCount]);
+        msgCount++;
+        sendBtn.disabled = false;
+        input.disabled = false;
+        input.focus();
+      } else {
+        appendMsg('ai', 'Excelente entrevista! Você se saiu muito bem. Gerando seu feedback detalhado agora...');
+        setTimeout(()=>{
+          document.getElementById('feedbackSection').style.display = 'block';
+          document.getElementById('feedbackSection').scrollIntoView({behavior:'smooth', block:'start'});
+          input.disabled = true;
+          input.placeholder = 'Entrevista concluída';
+          sendBtn.disabled = true;
+        }, 1500);
+      }
+    }, 1800);
+  };
+
+  input.addEventListener('keydown', e=>{ if(e.key==='Enter' && !sendBtn.disabled) sendBtn.click(); });
+}
+
+function appendMsg(role, text){
+  const chatArea = document.getElementById('chatArea');
+  const div = document.createElement('div');
+  div.className = 'msg '+role;
+  div.innerHTML = `<div class="msg-av">${role==='ai'?'AI':'Eu'}</div><div class="msg-bubble">${text}</div>`;
+  chatArea.appendChild(div);
+  chatArea.scrollTop = chatArea.scrollHeight;
+}
+
+document.getElementById('heroBtn').onclick = ()=> document.getElementById('avalSection').scrollIntoView({behavior:'smooth'});
+
+renderStep();
+</script>

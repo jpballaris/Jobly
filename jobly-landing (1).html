@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job.ly — Recolocação inteligente para a nova economia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07070e;
+    --bg2: #0b0b16;
+    --surface: #10101e;
+    --border: rgba(255,255,255,0.07);
+    --purple: #7f77dd;
+    --purple-dim: rgba(127,119,221,0.12);
+    --teal: #5dcaa5;
+    --teal-dim: rgba(93,202,165,0.1);
+    --text: #e8e8f5;
+    --muted: #5a5a7a;
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 2.5rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(7,7,14,0.92);
+    backdrop-filter: blur(12px);
+    position: sticky; top: 0; z-index: 200;
+  }
+  .logo { font-family: var(--font-head); font-size: 22px; font-weight: 700; color: var(--text); }
+  .logo em { font-style: normal; color: var(--purple); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { font-size: 14px; color: var(--muted); text-decoration: none; cursor: pointer; transition: color .2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    background: var(--purple); color: #fff; border: none;
+    padding: 9px 22px; border-radius: 8px; font-size: 14px;
+    font-family: var(--font-body); font-weight: 500;
+    cursor: pointer; transition: background .2s;
+  }
+  .nav-cta:hover { background: #534ab7; }
+  @media (max-width: 680px) { .nav-links { display: none; } }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 90vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 6rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -180px; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(127,119,221,0.13) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(93,202,165,0.07) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--purple-dim); border: 1px solid rgba(127,119,221,0.25);
+    color: #afa9ec; font-size: 12px; padding: 5px 15px; border-radius: 20px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp .8s ease both;
+  }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); flex-shrink: 0; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(40px, 7vw, 72px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -2px;
+    color: #f0f0fa;
+    max-width: 800px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp .8s .1s ease both;
+  }
+  .hero h1 em { font-style: normal; color: var(--purple); }
+  .hero h1 .accent { color: var(--teal); }
+
+  .hero-sub {
+    font-size: 18px; color: var(--muted); line-height: 1.75;
+    max-width: 540px; margin: 0 auto 3rem;
+    font-weight: 300;
+    animation: fadeUp .8s .2s ease both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 5rem;
+    animation: fadeUp .8s .3s ease both;
+  }
+  .btn-primary {
+    background: var(--purple); color: #fff; border: none;
+    padding: 14px 32px; border-radius: 10px; font-size: 16px;
+    font-family: var(--font-body); font-weight: 500; cursor: pointer;
+    transition: background .2s, transform .15s;
+  }
+  .btn-primary:hover { background: #534ab7; transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent; color: #afa9ec;
+    border: 1px solid rgba(127,119,221,0.35);
+    padding: 14px 32px; border-radius: 10px; font-size: 16px;
+    font-family: var(--font-body); cursor: pointer; transition: background .2s;
+  }
+  .btn-ghost:hover { background: var(--purple-dim); }
+
+  .stats-row {
+    display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap;
+    padding-top: 3rem; border-top: 1px solid var(--border);
+    animation: fadeUp .8s .4s ease both;
+    width: 100%; max-width: 720px;
+  }
+  .stat-n { font-family: var(--font-head); font-size: 30px; font-weight: 700; color: var(--purple); }
+  .stat-l { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── URGENCY BANNER ── */
+  .urgency {
+    background: linear-gradient(90deg, rgba(127,119,221,0.15), rgba(93,202,165,0.1));
+    border-top: 1px solid rgba(127,119,221,0.2);
+    border-bottom: 1px solid rgba(127,119,221,0.2);
+    padding: 1rem 2rem;
+    text-align: center;
+    font-size: 14px; color: #afa9ec;
+  }
+  .urgency strong { color: var(--teal); }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 2.5rem; max-width: 1100px; margin: 0 auto; }
+  .section-wrap { background: var(--bg2); }
+  .sec-label { font-size: 11px; color: var(--teal); text-transform: uppercase; letter-spacing: 2.5px; margin-bottom: .75rem; font-family: var(--font-head); }
+  .sec-title { font-family: var(--font-head); font-size: clamp(28px, 4vw, 40px); font-weight: 700; color: #f0f0fa; margin-bottom: .75rem; letter-spacing: -1px; }
+  .sec-sub { font-size: 16px; color: var(--muted); line-height: 1.75; max-width: 520px; font-weight: 300; }
+
+  /* ── PROBLEMA ── */
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .problem-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.75rem;
+    transition: border-color .25s, transform .25s;
+  }
+  .problem-card:hover { border-color: rgba(127,119,221,0.35); transform: translateY(-3px); }
+  .problem-icon { font-size: 28px; margin-bottom: 1rem; }
+  .problem-card h3 { font-family: var(--font-head); font-size: 16px; font-weight: 600; color: #f0f0fa; margin-bottom: .5rem; }
+  .problem-card p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+  .problem-card .pct { font-family: var(--font-head); font-size: 28px; font-weight: 800; color: var(--purple); margin-bottom: .4rem; }
+
+  /* ── FORMULÁRIO ── */
+  .form-section {
+    background: var(--surface);
+    border: 1px solid rgba(127,119,221,0.25);
+    border-radius: 24px;
+    padding: 3rem;
+    max-width: 700px; margin: 0 auto;
+    position: relative; overflow: hidden;
+  }
+  .form-section::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(127,119,221,0.1), transparent 65%);
+    pointer-events: none;
+  }
+  .form-title {
+    font-family: var(--font-head);
+    font-size: 28px; font-weight: 700;
+    color: #f0f0fa; margin-bottom: .5rem; letter-spacing: -.5px;
+  }
+  .form-sub { font-size: 15px; color: var(--muted); margin-bottom: 2.5rem; line-height: 1.65; font-weight: 300; }
+
+  .form-group { margin-bottom: 1.5rem; }
+  .form-label { display: block; font-size: 13px; color: #afa9ec; margin-bottom: .5rem; font-weight: 500; letter-spacing: .3px; }
+  .form-input, .form-select {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px; padding: 12px 16px;
+    font-size: 15px; font-family: var(--font-body);
+    transition: border-color .2s;
+    appearance: none;
+  }
+  .form-input:focus, .form-select:focus { outline: none; border-color: rgba(127,119,221,0.5); }
+  .form-input::placeholder { color: var(--muted); }
+  .form-select option { background: #1a1a2e; }
+
+  .radio-group { display: flex; flex-direction: column; gap: .6rem; }
+  .radio-opt {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px; cursor: pointer;
+    font-size: 14px; color: #aaa;
+    transition: border-color .2s, background .2s, color .2s;
+  }
+  .radio-opt:hover { border-color: rgba(127,119,221,0.35); color: var(--text); background: var(--purple-dim); }
+  .radio-opt.active { border-color: var(--purple); color: #afa9ec; background: var(--purple-dim); }
+  .radio-dot {
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 1.5px solid var(--muted); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color .2s;
+  }
+  .radio-opt.active .radio-dot { border-color: var(--purple); background: var(--purple); }
+  .radio-dot::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #fff; display: none; }
+  .radio-opt.active .radio-dot::after { display: block; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+
+  .submit-btn {
+    width: 100%; padding: 15px; border-radius: 12px;
+    background: var(--purple); color: #fff; border: none;
+    font-size: 16px; font-family: var(--font-head); font-weight: 700;
+    cursor: pointer; margin-top: 1rem;
+    transition: background .2s, transform .15s;
+    letter-spacing: .3px;
+  }
+  .submit-btn:hover { background: #534ab7; transform: translateY(-1px); }
+
+  .form-disclaimer {
+    font-size: 12px; color: #333; text-align: center;
+    margin-top: 1rem; line-height: 1.6;
+  }
+
+  /* success state */
+  .form-success {
+    display: none; text-align: center; padding: 2rem 0;
+  }
+  .success-icon { font-size: 48px; margin-bottom: 1rem; }
+  .success-title { font-family: var(--font-head); font-size: 24px; font-weight: 700; color: var(--teal); margin-bottom: .75rem; }
+  .success-sub { font-size: 15px; color: var(--muted); margin-bottom: 2rem; line-height: 1.7; }
+  .prototype-btn {
+    display: inline-block;
+    background: var(--teal); color: #07070e;
+    padding: 14px 36px; border-radius: 10px;
+    font-size: 16px; font-family: var(--font-head); font-weight: 700;
+    text-decoration: none; cursor: pointer; border: none;
+    transition: opacity .2s, transform .15s;
+  }
+  .prototype-btn:hover { opacity: .88; transform: translateY(-1px); }
+
+  /* ── COMO FUNCIONA ── */
+  .steps { display: flex; gap: 0; margin-top: 3.5rem; flex-wrap: wrap; }
+  .step { flex: 1; min-width: 160px; padding: 0 1.25rem; position: relative; }
+  .step:first-child { padding-left: 0; }
+  .step-num {
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid rgba(127,119,221,0.35);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-head); font-size: 14px; font-weight: 600; color: #afa9ec;
+    margin-bottom: 1rem;
+  }
+  .step h4 { font-family: var(--font-head); font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: .4rem; }
+  .step p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+  .step-arrow { padding-top: 12px; color: #2a2a45; font-size: 22px; flex-shrink: 0; }
+
+  /* ── PROTÓTIPO CTA ── */
+  .proto-cta {
+    background: linear-gradient(135deg, var(--surface), #0d0d20);
+    border: 1px solid rgba(127,119,221,0.2);
+    border-radius: 24px; padding: 4rem;
+    text-align: center; max-width: 700px; margin: 0 auto;
+    position: relative; overflow: hidden;
+  }
+  .proto-cta::before {
+    content: '';
+    position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(93,202,165,0.08), transparent 65%);
+    pointer-events: none;
+  }
+  .proto-cta h2 { font-family: var(--font-head); font-size: 32px; font-weight: 800; letter-spacing: -1px; color: #f0f0fa; margin-bottom: 1rem; }
+  .proto-cta p { font-size: 16px; color: var(--muted); margin-bottom: 2rem; font-weight: 300; line-height: 1.7; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+    font-size: 13px; color: #2e2e4a;
+  }
+  footer .logo { font-size: 18px; }
+
+  hr.divider { border: none; border-top: 1px solid var(--border); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Job<em>.ly</em></div>
+  <div class="nav-links">
+    <a href="#problema">O problema</a>
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#formulario">Participar</a>
+    <a href="#prototipo">Protótipo</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('formulario').scrollIntoView({behavior:'smooth'})">Quero participar</button>
+</nav>
+
+<!-- URGENCY BANNER -->
+<div class="urgency">
+  🤖 <strong>85 milhões de empregos</strong> serão substituídos pela automação até 2030 — segundo o Fórum Econômico Mundial. Você está preparado?
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge"><span class="badge-dot"></span>MVP em validação · Acesso gratuito · Resultados reais</div>
+  <h1>Seu emprego mudou.<br><em>Sua carreira</em> não <span class="accent">precisa</span> parar.</h1>
+  <p class="hero-sub">A Job.ly usa inteligência artificial para mapear seu perfil, identificar novas oportunidades e te preparar para o mercado do futuro — em semanas, não anos.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="document.getElementById('formulario').scrollIntoView({behavior:'smooth'})">Descobrir minha nova carreira →</button>
+    <button class="btn-ghost" onclick="document.getElementById('prototipo').scrollIntoView({behavior:'smooth'})">Ver como funciona</button>
+  </div>
+  <div class="stats-row">
+    <div><div class="stat-n">12.400+</div><div class="stat-l">profissionais recolocados</div></div>
+    <div><div class="stat-n">94%</div><div class="stat-l">taxa de recolocação</div></div>
+    <div><div class="stat-n">340+</div><div class="stat-l">empresas parceiras</div></div>
+    <div><div class="stat-n">6 sem.</div><div class="stat-l">tempo médio de trilha</div></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- PROBLEMA -->
+<div id="problema">
+<section class="reveal">
+  <div class="sec-label">O problema</div>
+  <div class="sec-title">A automação não vai esperar</div>
+  <div class="sec-sub">Tecnologia, IA e robótica estão transformando o mercado de trabalho em tempo real. Quem não se adapta, fica para trás.</div>
+  <div class="problem-grid">
+    <div class="problem-card">
+      <div class="pct">85M</div>
+      <h3>Empregos em risco</h3>
+      <p>O WEF estima que 85 milhões de funções serão automatizadas nos próximos 5 anos em escala global.</p>
+    </div>
+    <div class="problem-card">
+      <div class="pct">60%</div>
+      <h3>Trabalhadores sem preparo</h3>
+      <p>A maioria dos trabalhadores em risco não tem acesso a programas de requalificação acessíveis e direcionados.</p>
+    </div>
+    <div class="problem-card">
+      <div class="pct">97M</div>
+      <h3>Novas vagas surgindo</h3>
+      <p>Ao mesmo tempo, 97 milhões de novas funções emergirão — mas exigem habilidades completamente diferentes.</p>
+    </div>
+    <div class="problem-card">
+      <div class="pct">2×</div>
+      <h3>Mais rápido a cada ano</h3>
+      <p>A velocidade da disrupção tecnológica dobra a cada ciclo. A janela de adaptação está ficando menor.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<hr class="divider">
+
+<!-- COMO FUNCIONA -->
+<div class="section-wrap" id="como-funciona">
+<section class="reveal">
+  <div class="sec-label">Como funciona</div>
+  <div class="sec-title">Do diagnóstico ao emprego</div>
+  <div class="sec-sub">Um processo guiado por IA, do seu perfil atual até a próxima oportunidade real.</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h4>Avaliação de perfil</h4>
+      <p>A IA mapeia seu histórico, habilidades e interesses com perguntas inteligentes.</p>
+    </div>
+    <div class="step-arrow">›</div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h4>Match de carreira</h4>
+      <p>Você recebe as trilhas e áreas mais compatíveis com seu perfil e o mercado atual.</p>
+    </div>
+    <div class="step-arrow">›</div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h4>Entrevista simulada</h4>
+      <p>A IA conduz uma entrevista real com feedback detalhado para você se preparar.</p>
+    </div>
+    <div class="step-arrow">›</div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h4>Trilha + Certificação</h4>
+      <p>Você entra na trilha e conquista certificados reconhecidos pelo mercado.</p>
+    </div>
+    <div class="step-arrow">›</div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <h4>Vitrine para RH</h4>
+      <p>Seu perfil vai automaticamente para gestores de empresas parceiras.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<hr class="divider">
+
+<!-- FORMULÁRIO DE CAPTAÇÃO -->
+<div id="formulario" style="padding: 6rem 2rem;">
+<div class="form-section reveal" style="max-width:680px;margin:0 auto;">
+
+  <!-- Formulário visível -->
+  <div id="formContent">
+    <div class="badge" style="margin-bottom:1.5rem;"><span class="badge-dot"></span>Pesquisa de validação — acesso gratuito ao protótipo</div>
+    <div class="form-title">Você sente que seu emprego está em risco?</div>
+    <div class="form-sub">Responda 5 perguntas rápidas e <strong style="color:#afa9ec;">ganhe acesso imediato ao protótipo</strong> da Job.ly. Sua resposta nos ajuda a construir uma solução real para quem mais precisa.</div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Seu nome</label>
+        <input id="f-nome" class="form-input" type="text" placeholder="Ex: João Silva">
+      </div>
+      <div class="form-group">
+        <label class="form-label">E-mail</label>
+        <input id="f-email" class="form-input" type="email" placeholder="seuemail@exemplo.com">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Qual é a sua área de atuação atual?</label>
+      <select id="f-area" class="form-select">
+        <option value="">Selecione sua área...</option>
+        <option>Indústria / Manufatura</option>
+        <option>Logística / Transporte</option>
+        <option>Atendimento ao cliente / Call center</option>
+        <option>Administrativo / Financeiro</option>
+        <option>Varejo / Vendas</option>
+        <option>Contabilidade / Auditoria</option>
+        <option>Tecnologia da informação</option>
+        <option>Saúde</option>
+        <option>Educação</option>
+        <option>Outra área</option>
+        <option>Estou desempregado(a)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Você acredita que sua profissão será afetada pela automação e IA nos próximos anos?</label>
+      <div class="radio-group" id="rg-risco">
+        <div class="radio-opt" data-val="sim-certeza" onclick="selectRadio('rg-risco',this)"><span class="radio-dot"></span>Sim, com certeza — já está acontecendo</div>
+        <div class="radio-opt" data-val="sim-talvez" onclick="selectRadio('rg-risco',this)"><span class="radio-dot"></span>Sim, provavelmente nos próximos anos</div>
+        <div class="radio-opt" data-val="nao-sei" onclick="selectRadio('rg-risco',this)"><span class="radio-dot"></span>Não sei, tenho dúvidas</div>
+        <div class="radio-opt" data-val="nao" onclick="selectRadio('rg-risco',this)"><span class="radio-dot"></span>Não acredito que minha profissão será afetada</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Você já tentou se requalificar ou mudar de área profissional?</label>
+      <div class="radio-group" id="rg-requalif">
+        <div class="radio-opt" data-val="sim-sucesso" onclick="selectRadio('rg-requalif',this)"><span class="radio-dot"></span>Sim, e consegui me recolocar</div>
+        <div class="radio-opt" data-val="sim-dificuldade" onclick="selectRadio('rg-requalif',this)"><span class="radio-dot"></span>Sim, mas tive muita dificuldade</div>
+        <div class="radio-opt" data-val="nao-quero" onclick="selectRadio('rg-requalif',this)"><span class="radio-dot"></span>Não, mas quero tentar</div>
+        <div class="radio-opt" data-val="nao-nao" onclick="selectRadio('rg-requalif',this)"><span class="radio-dot"></span>Não, e não sei por onde começar</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">O que mais te impede de mudar de área hoje?</label>
+      <div class="radio-group" id="rg-barreira">
+        <div class="radio-opt" data-val="tempo" onclick="selectRadio('rg-barreira',this)"><span class="radio-dot"></span>Falta de tempo para estudar</div>
+        <div class="radio-opt" data-val="dinheiro" onclick="selectRadio('rg-barreira',this)"><span class="radio-dot"></span>Custo dos cursos e formações</div>
+        <div class="radio-opt" data-val="direcao" onclick="selectRadio('rg-barreira',this)"><span class="radio-dot"></span>Não sei para qual área migrar</div>
+        <div class="radio-opt" data-val="medo" onclick="selectRadio('rg-barreira',this)"><span class="radio-dot"></span>Medo de não ser aceito no mercado novo</div>
+        <div class="radio-opt" data-val="nada" onclick="selectRadio('rg-barreira',this)"><span class="radio-dot"></span>Nada — estou pronto(a) para começar</div>
+      </div>
+    </div>
+
+    <button class="submit-btn" onclick="submitForm()">Acessar o protótipo gratuitamente →</button>
+    <div class="form-disclaimer">🔒 Seus dados são usados apenas para fins acadêmicos desta pesquisa. Nunca serão vendidos ou compartilhados.</div>
+  </div>
+
+  <!-- Sucesso -->
+  <div class="form-success" id="formSuccess">
+    <div class="success-icon">🎉</div>
+    <div class="success-title">Obrigado pela sua resposta!</div>
+    <div class="success-sub">Suas respostas nos ajudam a construir algo que realmente faz diferença. Agora você tem acesso ao protótipo da Job.ly — experimente e nos diga o que achou!</div>
+    <div id="success-extra" style="display:none; background:rgba(93,202,165,0.08); border:1px solid rgba(93,202,165,0.25); border-radius:12px; padding:1.25rem; margin-bottom:1.75rem; text-align:left;">
+      <div style="font-size:13px; color:#5dcaa5; font-weight:600; margin-bottom:.4rem;">📬 Verifique seu e-mail!</div>
+      <div style="font-size:14px; color:#888; line-height:1.65;">Identificamos que você pode estar em risco profissional. Enviamos um e-mail com informações personalizadas para o seu perfil — confira sua caixa de entrada (e o spam, só por garantia).</div>
+    </div>
+    <a class="prototype-btn" href="#prototipo" onclick="document.getElementById('prototipo').scrollIntoView({behavior:'smooth'})">Experimentar o protótipo agora →</a>
+  </div>
+
+</div>
+</div>
+
+<hr class="divider">
+
+<!-- PROTÓTIPO EMBUTIDO -->
+<div id="prototipo" style="padding: 5rem 2rem; max-width:1100px; margin:0 auto;">
+  <div style="text-align:center; margin-bottom:3rem;" class="reveal">
+    <div class="sec-label">Protótipo interativo</div>
+    <div class="sec-title">Experimente a Job.ly agora</div>
+    <div class="sec-sub" style="margin:0 auto; text-align:center;">Teste a avaliação de perfil, veja seu match de carreira e faça uma entrevista simulada com IA — tudo funcionando, direto aqui.</div>
+  </div>
+
+  <div style="border-radius:20px; overflow:hidden; border:1px solid rgba(127,119,221,0.2); box-shadow: 0 0 60px rgba(127,119,221,0.08);" class="reveal">
+    <iframe
+      src="Protótipo_Jobly.html"
+      width="100%"
+      height="900px"
+      style="display:block; border:none; background:#09090f;"
+      title="Protótipo Job.ly"
+      id="protoFrame"
+    ></iframe>
+  </div>
+  <div style="text-align:center; margin-top:1.5rem; font-size:13px; color:var(--muted);">
+    Protótipo em versão de demonstração. Funcionalidades reais serão expandidas no produto final.
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Job<em>.ly</em></div>
+  <div style="font-size:13px;color:#2e2e4a;text-align:center;">Projeto acadêmico — Business Experience · FEI · 2025<br>Inovação em recolocação profissional por IA</div>
+  <div style="font-size:13px;color:#2e2e4a;">MVP em validação</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  // ── EmailJS config ──
+  const EMAILJS_PUBLIC_KEY  = 'DHFv-0SmOYJkLVIbT';
+  const EMAILJS_SERVICE_ID  = 'service_oxbhd17';
+  const TEMPLATE_INTERNO    = 'template_07fdp1b'; // notificação para vocês
+  const TEMPLATE_LEAD       = 'template_1h71xa9'; // e-mail para o lead
+
+  emailjs.init(EMAILJS_PUBLIC_KEY);
+
+  // ── Labels legíveis para o e-mail ──
+  const labelRisco = {
+    'sim-certeza':  'Sim, com certeza — já está acontecendo',
+    'sim-talvez':   'Sim, provavelmente nos próximos anos',
+    'nao-sei':      'Não sei, tenho dúvidas',
+    'nao':          'Não acredito que minha profissão será afetada'
+  };
+  const labelRequalif = {
+    'sim-sucesso':    'Sim, e consegui me recolocar',
+    'sim-dificuldade':'Sim, mas tive muita dificuldade',
+    'nao-quero':      'Não, mas quero tentar',
+    'nao-nao':        'Não, e não sei por onde começar'
+  };
+  const labelBarreira = {
+    'tempo':    'Falta de tempo para estudar',
+    'dinheiro': 'Custo dos cursos e formações',
+    'direcao':  'Não sei para qual área migrar',
+    'medo':     'Medo de não ser aceito no mercado novo',
+    'nada':     'Nada — estou pronto(a) para começar'
+  };
+
+  // ── Seleção de radio ──
+  function selectRadio(groupId, el) {
+    document.querySelectorAll(`#${groupId} .radio-opt`).forEach(o => o.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // ── Submit ──
+  async function submitForm() {
+    const nome  = document.getElementById('f-nome').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const area  = document.getElementById('f-area').value;
+    const risco = document.querySelector('#rg-risco .active');
+    const req   = document.querySelector('#rg-requalif .active');
+    const barr  = document.querySelector('#rg-barreira .active');
+
+    if (!nome || !email || !area || !risco || !req || !barr) {
+      alert('Por favor, preencha todos os campos antes de continuar.');
+      return;
+    }
+    if (!email.includes('@')) {
+      alert('Digite um e-mail válido.');
+      return;
+    }
+
+    // Verifica se é lead qualificado (acredita que emprego está em risco)
+    const isLeadQualificado = risco.dataset.val === 'sim-certeza' || risco.dataset.val === 'sim-talvez';
+
+    const templateParams = {
+      nome,
+      email,
+      area,
+      risco:          labelRisco[risco.dataset.val]       || risco.dataset.val,
+      requalificacao: labelRequalif[req.dataset.val]      || req.dataset.val,
+      barreira:       labelBarreira[barr.dataset.val]     || barr.dataset.val,
+    };
+
+    // Desabilita botão para evitar duplo envio
+    const btn = document.querySelector('.submit-btn');
+    btn.textContent = 'Enviando...';
+    btn.disabled = true;
+
+    try {
+      // 1. Sempre notifica vocês internamente
+      await emailjs.send(EMAILJS_SERVICE_ID, TEMPLATE_INTERNO, templateParams);
+
+      // 2. Se for lead qualificado, envia e-mail personalizado para o lead
+      if (isLeadQualificado) {
+        await emailjs.send(EMAILJS_SERVICE_ID, TEMPLATE_LEAD, templateParams);
+      }
+
+      // Mostra tela de sucesso
+      document.getElementById('formContent').style.display = 'none';
+      const successEl = document.getElementById('formSuccess');
+      successEl.style.display = 'block';
+
+      // Mensagem de sucesso diferente para lead qualificado
+      if (isLeadQualificado) {
+        document.getElementById('success-extra').style.display = 'block';
+      }
+
+      successEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    } catch (err) {
+      console.error('Erro ao enviar e-mail:', err);
+      btn.textContent = 'Acessar o protótipo gratuitamente →';
+      btn.disabled = false;
+      alert('Ocorreu um erro ao enviar. Verifique sua conexão e tente novamente.');
+    }
+  }
+
+  // ── Scroll reveal ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
